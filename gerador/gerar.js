@@ -22,7 +22,7 @@ const ordenadas = materias.map((m, i) => ({ ...m, i })).sort((a, b) => b.data.lo
 const porSlug = slug => ordenadas.find(m => m.slug === slug);
 
 // Fotos com versão WebP (gerada à parte em <nome>-<largura>.webp) e JPG de reserva.
-const LARGURAS = { 'organizacao-financeira.jpg': [600, 1200], 'governanca-familiar.jpg': [600, 1200], 'sucessao-caminhos.jpg': [600, 1200], 'roteiro-contrato.jpg': [600, 1200], 'doacoes-ir.jpg': [600, 1200], 'custos-holding.jpg': [600, 1200], 'inventario-cartorio.jpg': [600, 1200], 'hero.jpg': [800, 1536], 'familia-card.jpg': [600, 1200], 'protecao.jpg': [600, 1200], 'holding.jpg': [600, 1200], 'casa-card.jpg': [600, 1200], 'galpao.jpg': [600, 1200] };
+const LARGURAS = { 'prolabore-lucros.jpg': [600, 1200], 'organizacao-financeira.jpg': [600, 1200], 'governanca-familiar.jpg': [600, 1200], 'sucessao-caminhos.jpg': [600, 1200], 'roteiro-contrato.jpg': [600, 1200], 'doacoes-ir.jpg': [600, 1200], 'custos-holding.jpg': [600, 1200], 'inventario-cartorio.jpg': [600, 1200], 'hero.jpg': [800, 1536], 'familia-card.jpg': [600, 1200], 'protecao.jpg': [600, 1200], 'holding.jpg': [600, 1200], 'casa-card.jpg': [600, 1200], 'galpao.jpg': [600, 1200] };
 function foto(arquivo, alt, largura, altura, { carregar = 'lazy', sizes = '(max-width: 760px) 100vw, 600px', classe = '', extra = '' } = {}) {
   const img = `<img${classe ? ` class="${classe}"` : ''} src="/assets/img/${arquivo}" alt="${esc(alt)}" width="${largura}" height="${altura}"${carregar === 'eager' ? ' fetchpriority="high"' : ' loading="lazy"'}${extra}>`;
   const ws = LARGURAS[arquivo];
@@ -440,7 +440,8 @@ for (const s of servicos) {
         </ul>
         <div class="grade grade-3" style="margin-top:36px">
           ${s.situacoes.map(([titulo, texto]) => `<div class="servico"><h3>${esc(titulo)}</h3><p>${esc(texto)}</p></div>`).join('\n          ')}
-        </div>
+        </div>${s.exemplo ? `
+        <div class="aviso" style="max-width:820px;margin-top:36px"><strong>Exemplo:</strong> ${esc(s.exemplo)}</div>` : ''}
       </div>
     </section>
     <section class="secao secao-alt">

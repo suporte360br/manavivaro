@@ -24,6 +24,8 @@ const LEI = {
   eca: ['Estatuto da Criança e do Adolescente (Lei 8.069/1990), art. 260', 'https://www.planalto.gov.br/ccivil_03/leis/l8069.htm'],
   esporte: ['Lei de Incentivo ao Esporte (Lei 11.438/2006)', 'https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11438.htm'],
   l9532: ['Lei 9.532/1997, arts. 6º, 22 e 23', 'https://www.planalto.gov.br/ccivil_03/leis/l9532.htm'],
+  inss: ['Lei 8.212/1991, arts. 12, 21, 22 e 30 (contribuição ao INSS)', 'https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm'],
+  l10666: ['Lei 10.666/2003, art. 4º (desconto do INSS pela empresa)', 'https://www.planalto.gov.br/ccivil_03/leis/2003/l10.666.htm'],
   cnj571: ['Resolução CNJ 571/2024 (inventário em cartório)', 'https://atos.cnj.jus.br/files/original2309432024083066d251371bc21.pdf'],
 };
 const link = (chave, texto) => `<a href="${LEI[chave][1]}" rel="noopener">${texto}</a>`;
@@ -32,19 +34,83 @@ const AVISO =`<p class="aviso">Este conteúdo é informativo e não substitui a 
 
 exports.materias = [
   {
+    slug: 'pro-labore-ou-distribuicao-de-lucros-na-holding',
+    imagem: 'prolabore-lucros.jpg',
+    imagemAlt: 'Ilustração de dois envelopes, um com contracheque e outro com moedas, representando pró-labore e distribuição de lucros',
+    titulo: 'Pró-labore ou distribuição de lucros na holding familiar: qual usar',
+    tituloSEO: 'Pró-labore ou distribuição de lucros na holding familiar',
+    tema: 'Gestão',
+    data: '2026-12-01',
+    fontes: [LEI.inss, LEI.l10666, LEI.l9249, LEI.l15270],
+    descricao: 'Diferença entre pró-labore e distribuição de lucros na holding familiar: INSS, Imposto de Renda, regras de 2026 para dividendos e como evitar riscos.',
+    corpo: `
+<p>Numa holding familiar, o dinheiro chega aos sócios de duas formas: como <strong>pró-labore</strong>, que remunera quem trabalha na gestão, ou como <strong>distribuição de lucros</strong>, que remunera quem é dono das quotas. As duas têm tributação muito diferente, e misturá-las é uma das fontes mais comuns de problemas com o fisco e de conflitos na família.</p>
+
+<nav class="sumario" aria-label="Nesta matéria"><strong>Nesta matéria</strong><ol>
+<li><a href="#prolabore">O que é pró-labore</a></li>
+<li><a href="#lucros">O que é distribuição de lucros</a></li>
+<li><a href="#comparacao">Comparação</a></li>
+<li><a href="#holding">Como costuma funcionar na holding familiar</a></li>
+<li><a href="#cuidados">Cuidados</a></li>
+</ol></nav>
+
+<h2 id="prolabore">O que é pró-labore</h2>
+<p>É a remuneração do sócio pelo <strong>trabalho</strong> que ele presta à empresa, por exemplo como administrador. Quem recebe remuneração pelo trabalho na sociedade é segurado obrigatório do INSS como contribuinte individual (${link('inss', 'Lei 8.212/1991, art. 12, V, f')}). Sobre o pró-labore incidem:</p>
+<ul>
+<li><strong>INSS do sócio:</strong> 11%, até o teto do INSS. A alíquota é de 20%, mas o sócio que presta serviço a uma empresa deduz 9% (${link('inss', 'arts. 21 e 30, § 4º')}). A própria holding desconta o valor e recolhe (${link('l10666', 'Lei 10.666/2003, art. 4º')});</li>
+<li><strong>INSS da empresa:</strong> 20% sobre o pró-labore, pago pela holding no lucro presumido (${link('inss', 'art. 22, III')});</li>
+<li><strong>Imposto de Renda:</strong> retido na fonte pela tabela progressiva, como um salário.</li>
+</ul>
+<p>Em troca, o sócio conta tempo de contribuição e tem cobertura do INSS.</p>
+
+<h2 id="lucros">O que é distribuição de lucros</h2>
+<p>É a parte do resultado da holding que vai para os sócios conforme a <strong>participação de cada um no capital</strong>, trabalhe ou não na gestão. Os lucros são isentos de Imposto de Renda e de INSS (${link('l9249', 'Lei 9.249/1995, art. 10')}), com duas exceções criadas pela ${link('l15270', 'Lei 15.270/2025')}:</p>
+<ul>
+<li>quando uma mesma empresa paga mais de <strong>R$ 50 mil por mês</strong> a um mesmo sócio, há retenção de 10% de IR sobre o total pago;</li>
+<li>quem tem rendimentos totais acima de <strong>R$ 600 mil por ano</strong> fica sujeito a uma tributação mínima anual.</li>
+</ul>
+<p>Na holding no lucro presumido, distribuir lucros acima da base presumida exige contabilidade completa que comprove o lucro maior. Combine isso com o contador.</p>
+
+<h2 id="comparacao">Comparação</h2>
+<div class="rolagem"><table class="tabela">
+<thead><tr><th></th><th>Pró-labore</th><th>Distribuição de lucros</th></tr></thead>
+<tbody>
+<tr><td>Remunera</td><td>O trabalho na gestão</td><td>A participação no capital</td></tr>
+<tr><td>Quem recebe</td><td>Só quem trabalha</td><td>Todos os sócios, na proporção das quotas</td></tr>
+<tr><td>INSS</td><td>11% do sócio + 20% da empresa</td><td>Não incide</td></tr>
+<tr><td>Imposto de Renda</td><td>Tabela progressiva</td><td>Isento, salvo as regras de 2026 (acima de R$ 50 mil/mês por empresa ou R$ 600 mil/ano no total)</td></tr>
+<tr><td>Previdência</td><td>Conta para aposentadoria</td><td>Não conta</td></tr>
+</tbody></table></div>
+
+<h2 id="holding">Como costuma funcionar na holding familiar</h2>
+<p>Na maioria das holdings patrimoniais, os pais administram e recebem os lucros como usufrutuários das quotas. Muitas famílias definem um pró-labore apenas para quem de fato trabalha na gestão (cobrança de aluguéis, contratos, manutenção) e distribuem o restante como lucro. O <a href="/blog/governanca-na-empresa-familiar/">acordo de sócios</a> deve dizer quem recebe pró-labore, de quanto e como os lucros serão distribuídos ou reinvestidos.</p>
+<p>Quando um filho trabalha na holding e os irmãos não, o pró-labore é a forma justa de remunerar esse trabalho sem mexer na divisão dos lucros, que segue as quotas de cada um.</p>
+
+<h2 id="cuidados">Cuidados</h2>
+<ul>
+<li><strong>Não disfarce pró-labore de lucro.</strong> Pagar só lucros a quem trabalha na gestão, para fugir do INSS, pode ser questionado pela fiscalização.</li>
+<li><strong>Não pague despesas pessoais pela holding.</strong> Isso mistura o patrimônio da família com o da empresa e enfraquece a proteção da holding (veja a <a href="/blog/organizacao-financeira-da-familia-empresaria/">organização financeira da família empresária</a>).</li>
+<li><strong>Registre as decisões em ata.</strong> Valor do pró-labore, distribuição e reinvestimento aprovados pelos sócios evitam discussões futuras.</li>
+<li><strong>Acompanhe o limite de R$ 50 mil por mês.</strong> Distribuições grandes podem ser divididas ao longo do ano, sempre com orientação do contador.</li>
+</ul>
+<p>Se quiser apoio para organizar essa rotina, conheça a <a href="/servicos/administracao-de-holding-familiar/">administração de holding familiar</a> da Mana Vivaro.</p>
+${AVISO}`
+  },
+  {
     slug: 'roteiro-contrato-social-holding-familiar',
     imagem: 'roteiro-contrato.jpg',
     imagemAlt: 'Ilustração de prancheta com lista de verificação e caneta, representando o roteiro do contrato social da holding familiar',
-    titulo: 'Roteiro do contrato social da holding familiar (para imprimir)',
-    tituloSEO: 'Contrato social da holding familiar: roteiro para imprimir',
+    titulo: 'Roteiro modelo do contrato social da holding familiar (Word e PDF)',
+    tituloSEO: 'Modelo de roteiro do contrato social da holding (Word)',
     tema: 'Holding familiar',
     data: '2026-11-17',
+    atualizado: '2026-12-01',
     fontes: [LEI.cc],
-    descricao: 'Roteiro gratuito para imprimir com as decisões que a família precisa tomar antes de o advogado redigir o contrato social da holding familiar.',
+    descricao: 'Baixe grátis o roteiro modelo, em Word ou para imprimir, com as decisões que a família toma antes de o advogado redigir o contrato social da holding.',
     corpo: `
 <p>Quem procura um <strong>modelo de contrato social de holding familiar</strong> quase sempre precisa, antes, de outra coisa: saber <strong>quais decisões a família tem de tomar</strong>. Um contrato copiado de modelo genérico costuma deixar de fora justamente as regras que evitam conflitos. Este roteiro reúne essas decisões, para a família responder junto e levar ao advogado que vai redigir o contrato.</p>
 <p class="aviso">Este roteiro não é um contrato pronto. O contrato social e o acordo de sócios devem ser redigidos por advogado, conforme o caso da família. Entenda cada ponto na matéria <a href="/blog/contrato-social-da-holding-familiar/">contrato social da holding familiar</a>.</p>
-<p><button class="botao botao-primario botao-imprimir" type="button" onclick="window.print()">Imprimir ou salvar em PDF</button></p>
+<p class="botao-imprimir" style="display:flex;gap:12px;flex-wrap:wrap"><a class="botao botao-primario" href="/assets/docs/roteiro-contrato-social-holding-familiar.docx" download>Baixar em Word (.docx)</a><button class="botao botao-contorno" type="button" onclick="window.print()">Imprimir ou salvar em PDF</button></p>
 
 <h2 id="familia">1. A família e o patrimônio</h2>
 <ul class="roteiro">
@@ -212,15 +278,30 @@ ${AVISO}`
     titulo: 'Quanto custa abrir e manter uma holding familiar',
     tema: 'Holding familiar',
     data: '2026-11-11',
+    atualizado: '2026-12-01',
     fontes: [LEI.itbisp, LEI.cf, LEI.ctn, LEI.stf796, LEI.itcmdsp, LEI.ec132, LEI.l9249],
-    descricao: 'Os custos de uma holding familiar: abertura, ITBI, ITCMD na doação das quotas, cartórios e contabilidade, com exemplo em São Paulo.',
+    descricao: 'Quanto custa abrir e manter uma holding familiar: custos de abertura, ITBI, ITCMD, cartórios e o custo mensal, com tabela-resumo e exemplo em São Paulo.',
     corpo: `
 <p>Antes de decidir por uma <a href="/blog/o-que-e-holding-familiar/">holding familiar</a>, a família precisa saber quanto ela custa. Os custos se dividem em três grupos: os de <strong>entrada</strong> (montar a empresa e transferir os bens), os da <strong>sucessão</strong> (doar as quotas) e os de <strong>manutenção</strong> (manter a empresa funcionando todos os anos).</p>
+
+<h2 id="resumo">Resumo dos custos</h2>
+<div class="rolagem"><table class="tabela">
+<thead><tr><th>Custo</th><th>Quando</th><th>Quanto (referência em São Paulo)</th></tr></thead>
+<tbody>
+<tr><td>Advogado e contador (abertura)</td><td>Uma vez</td><td>Peça orçamento: depende do patrimônio e da família</td></tr>
+<tr><td>Junta Comercial e inscrições</td><td>Uma vez</td><td>Taxas baixas perto dos demais custos</td></tr>
+<tr><td>ITBI na transferência dos imóveis</td><td>Uma vez, por imóvel</td><td>3% do maior valor entre o da transação e o valor venal de referência, se não houver imunidade</td></tr>
+<tr><td>Escritura e registro dos imóveis</td><td>Uma vez, por imóvel</td><td>Tabela de emolumentos do estado, conforme o valor do bem</td></tr>
+<tr><td>ITCMD na doação das quotas</td><td>Na doação</td><td>4% em São Paulo (seria pago também no inventário)</td></tr>
+<tr><td>Contabilidade</td><td>Todo mês</td><td>Peça orçamento a dois ou três escritórios</td></tr>
+<tr><td>Impostos sobre o aluguel (lucro presumido)</td><td>Todo mês</td><td>Cerca de 11,3% do aluguel recebido, em holdings de pequeno e médio porte</td></tr>
+</tbody></table></div>
 
 <nav class="sumario" aria-label="Nesta matéria"><strong>Nesta matéria</strong><ol>
 <li><a href="#entrada">Custos de entrada</a></li>
 <li><a href="#doacao">Custos da doação das quotas</a></li>
 <li><a href="#manutencao">Custos de manutenção</a></li>
+<li><a href="#mensal">Quanto custa por mês</a></li>
 <li><a href="#exemplo">Exemplo em São Paulo</a></li>
 <li><a href="#compensa">Quando os custos compensam</a></li>
 </ol></nav>
@@ -247,6 +328,14 @@ ${AVISO}`
 <li><strong>Administração:</strong> se a família contratar quem cuide da rotina da holding, como a <a href="/servicos/administracao-de-holding-familiar/">administração de holding familiar</a> da Mana Vivaro.</li>
 </ul>
 
+<h2 id="mensal">Quanto custa por mês</h2>
+<p>Depois de aberta, a holding tem dois custos que se repetem todo mês:</p>
+<ul>
+<li><strong>Contabilidade:</strong> é o custo fixo principal. O valor depende do escritório e do volume de trabalho (quantidade de imóveis, contratos e sócios). Peça orçamento a dois ou três escritórios antes de decidir.</li>
+<li><strong>Impostos sobre a receita:</strong> só existem se a holding tiver receita, como aluguéis. Com R$ 20 mil de aluguel por mês, os tributos federais no lucro presumido somam cerca de <strong>R$ 2.266 por mês</strong> (11,33%), contra cerca de R$ 4.591 que um único dono pagaria de IR na pessoa física. A conta completa está na <a href="/blog/aluguel-pessoa-fisica-ou-holding/">simulação de impostos sobre aluguel</a>.</li>
+</ul>
+<p>Uma holding que só guarda participações e não recebe aluguéis tem custo mensal menor: basicamente a contabilidade e as obrigações anuais. A partir de 2027, os aluguéis passam a ter também IBS e CBS, com redução de 70% da alíquota.</p>
+
 <h2 id="exemplo">Exemplo em São Paulo</h2>
 <p>Uma família com dois imóveis alugados na cidade de São Paulo, com valor de referência somado de <strong>R$ 2 milhões</strong>, quer transferi-los para uma holding e doar as quotas aos filhos. Supondo que a holding não tenha direito à imunidade do ITBI e que a base do ITCMD seja o mesmo valor dos imóveis:</p>
 <div class="rolagem"><table class="tabela">
@@ -267,6 +356,14 @@ ${AVISO}`
 <li>Famílias que querem regras de <a href="/blog/governanca-na-empresa-familiar/">governança</a> e proteção que um testamento não oferece.</li>
 </ul>
 <p>Para patrimônios menores, especialmente quando o principal bem é o imóvel em que a família mora, testamento e inventário em cartório costumam sair mais baratos. O <a href="/servicos/planejamento-sucessorio/">planejamento sucessório</a> serve justamente para comparar os caminhos com números.</p>
+
+<h2 id="perguntas">Perguntas frequentes</h2>
+<h3>Qual é o custo mínimo para abrir uma holding familiar?</h3>
+<p>Sem imóveis, os custos de abertura se resumem a honorários e taxas de registro. Com imóveis, o maior peso costuma ser o ITBI (3% em São Paulo, se não houver imunidade) e os cartórios. Por isso, a conta deve ser feita imóvel por imóvel.</p>
+<h3>A holding sempre paga ITBI?</h3>
+<p>Não. A Constituição dá imunidade na integralização de capital, mas ela não vale quando mais da metade da receita da empresa vem de compra, venda ou locação de imóveis. Holdings que vivem de aluguel costumam pagar.</p>
+<h3>Dá para economizar no ITCMD com a holding?</h3>
+<p>A holding não elimina o ITCMD: ele é pago na doação das quotas, em vez de no inventário. O ganho está em escolher o momento, evitar os custos e a demora do inventário e, conforme o estado, na base de cálculo usada para as quotas.</p>
 ${AVISO}`
   },
   {
@@ -331,16 +428,16 @@ ${AVISO}`
     imagem: 'holding.jpg',
     imagemAlt: 'Esquema de holding reunindo casas, apartamento, lotes, fazenda, carro e quotas de empresa (imagem ilustrativa)',
     titulo: 'Contrato social da holding familiar: o que ele deve contemplar',
-    tituloSEO: 'Contrato social da holding familiar: cláusulas e roteiro',
+    tituloSEO: 'Contrato social da holding familiar: cláusulas essenciais',
     tema: 'Holding familiar',
     data: '2026-11-10',
-    atualizado: '2026-11-17',
+    atualizado: '2026-12-01',
     fontes: [LEI.cc, LEI.cf, LEI.ctn, LEI.stf796, LEI.l9249, LEI.lc123, LEI.itbisp],
     descricao: 'O que o contrato social da holding familiar deve ter: objeto, capital, administração, quóruns, sucessão, cônjuges e saída de sócios. Com roteiro para imprimir.',
     corpo: `
 <p>A <a href="/blog/o-que-e-holding-familiar/">holding familiar</a> só cumpre o que promete se o <strong>contrato social</strong> for bem escrito. É ele que define quem manda, como se decide, o que acontece quando alguém morre, se divorcia ou quer sair. Um contrato genérico, copiado de modelo, costuma ser a origem dos conflitos que a holding deveria evitar.</p>
 
-<p class="aviso">Procurando um modelo? Preparamos um <a href="/blog/roteiro-contrato-social-holding-familiar/"><strong>roteiro para imprimir</strong></a> com todas as decisões que a família precisa tomar antes de o advogado redigir o contrato.</p>
+<p class="aviso">Procurando um modelo? Preparamos um <a href="/blog/roteiro-contrato-social-holding-familiar/"><strong>roteiro modelo, em Word ou para imprimir</strong></a>, com todas as decisões que a família precisa tomar antes de o advogado redigir o contrato.</p>
 
 <nav class="sumario" aria-label="Nesta matéria"><strong>Nesta matéria</strong><ol>
 <li><a href="#antes">Antes do contrato: o protocolo da família</a></li>
@@ -710,7 +807,7 @@ ${AVISO}`
     tema: 'Gestão',
     data: '2026-10-21',
     tituloSEO: 'Organização financeira da família empresária',
-    atualizado: '2026-11-17',
+    atualizado: '2026-12-01',
     fontes: [LEI.cc],
     descricao: 'Separar contas, definir pró-labore, manter reserva e registrar decisões: hábitos simples que protegem o patrimônio da família empresária.',
     corpo: `
@@ -720,7 +817,7 @@ ${AVISO}`
 <p>Cada CNPJ com sua conta bancária. Despesas pessoais não passam pela empresa, e receitas da empresa não caem na conta pessoal.</p>
 
 <h2>2. Defina como cada um é remunerado</h2>
-<p>Quem trabalha na gestão recebe <strong>pró-labore</strong> (com INSS e IR). O retorno sobre o capital vem como <strong>distribuição de lucros</strong>, conforme a participação de cada sócio. Misturar as duas coisas gera conflito e risco fiscal. Desde 2026 a distribuição de lucros tem novas regras de IR, explicadas na <a href="/blog/aluguel-pessoa-fisica-ou-holding/">comparação entre pessoa física e holding</a>.</p>
+<p>Quem trabalha na gestão recebe <strong>pró-labore</strong> (com INSS e IR). O retorno sobre o capital vem como <strong>distribuição de lucros</strong>, conforme a participação de cada sócio. Misturar as duas coisas gera conflito e risco fiscal (veja <a href="/blog/pro-labore-ou-distribuicao-de-lucros-na-holding/">pró-labore ou distribuição de lucros</a>). Desde 2026 a distribuição de lucros tem novas regras de IR, explicadas na <a href="/blog/aluguel-pessoa-fisica-ou-holding/">comparação entre pessoa física e holding</a>.</p>
 
 <h2>3. Tenha um orçamento anual</h2>
 <p>Preveja receitas (aluguéis, dividendos), despesas fixas (IPTU, condomínios, manutenção, contador) e investimentos planejados. Compare o realizado com o previsto a cada trimestre.</p>
@@ -833,7 +930,10 @@ exports.servicos = [
       ['O planejamento evita o pagamento de ITCMD?', 'Não. O imposto continua devido, mas o planejamento permite escolher o momento da transmissão e organizar os custos, em vez de pagá-los às pressas em um inventário.'],
       ["Quanto tempo leva um planejamento sucessório?","Depende do tamanho do patrimônio e de quantas pessoas precisam concordar. A conversa em família e o mapa do patrimônio costumam vir primeiro; a implantação acompanha o ritmo do advogado, do contador e dos cartórios."],
       ["Preciso fazer holding para planejar a sucessão?","Não. A holding é uma das alternativas. Para alguns patrimônios, testamento e doações com cláusulas resolvem melhor; o planejamento serve justamente para comparar."],
+      ["O que acontece com os aluguéis durante o planejamento?", "Nada muda para os inquilinos. Os contratos continuam valendo e, se os imóveis forem para uma holding, ela passa a receber os aluguéis a partir da transferência."],
+      ["Quem participa das conversas?", "Os pais e, quando a família quiser, os filhos e seus cônjuges. Conversar com todos desde o início evita surpresas e conflitos depois."],
     ],
+    exemplo: 'Um casal tem três imóveis alugados, uma aplicação financeira e dois filhos adultos, um deles casado. No planejamento, a família compara três caminhos com números: deixar tudo para o inventário, fazer testamento ou criar uma holding e doar as quotas com usufruto e cláusulas de proteção. Considerando ITBI, ITCMD, custos de cartório e a economia de impostos sobre os aluguéis, a família decide, por exemplo, levar os imóveis para a holding e deixar a aplicação para o testamento. O contrato social e o acordo de sócios são redigidos pelo advogado da família, com as regras combinadas nas conversas.',
     materias: ['holding-x-inventario-x-testamento', 'clausulas-de-protecao-na-doacao-de-quotas', 'o-que-e-holding-familiar', 'contrato-social-da-holding-familiar'],
   },
   {
