@@ -70,7 +70,7 @@
         '<p>' + esc(im.resumo) + '</p>' +
         '<ul class="detalhes">' + (im.detalhes || []).map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
         '<p class="meta">Valor: ' + esc(im.valor) + '</p>' +
-        '<div class="rodape-cartao" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">' + botao +
+        '<div class="rodape-cartao">' + botao +
           (ehAdmin ? '<button class="botao botao-contorno" type="button" data-docs="' + i + '">Documentos</button>' : '') + '</div>' +
       '</div></article>';
   }
@@ -126,7 +126,7 @@
   // ---------- Documentos (só admin; links gerados na hora, valem 5 min) ----------
   var dlgDocs = document.createElement('dialog');
   dlgDocs.className = 'galeria documentos';
-  dlgDocs.innerHTML = '<div class="topo-galeria"><h2 id="docs-titulo"></h2><button class="fechar" type="button">Fechar</button></div><div id="docs-lista" style="padding:8px 16px 20px"></div>';
+  dlgDocs.innerHTML = '<div class="topo-galeria"><h2 id="docs-titulo"></h2><button class="fechar" type="button">Fechar</button></div><div id="docs-lista"></div>';
   document.body.appendChild(dlgDocs);
   dlgDocs.addEventListener('click', async function (e) {
     if (e.target === dlgDocs || e.target.closest('.fechar')) { dlgDocs.close(); return; }
@@ -144,10 +144,10 @@
     var docs = im.documentos || [];
     $('docs-titulo').textContent = 'Documentos – ' + im.titulo;
     $('docs-lista').innerHTML = docs.length
-      ? '<ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px">' + docs.map(function (d) {
+      ? '<ul class="docs-itens">' + docs.map(function (d) {
           return '<li><button class="botao botao-claro" type="button" data-arquivo="' + esc(d.arquivo) + '">📄 ' + esc(d.nome || d.arquivo.split('/').pop()) + '</button></li>';
         }).join('') + '</ul>'
-      : '<p style="color:#c9d1db">Nenhum documento cadastrado para este imóvel ainda.</p>';
+      : '<p class="docs-vazio">Nenhum documento cadastrado para este imóvel ainda.</p>';
     dlgDocs.showModal();
   }
 

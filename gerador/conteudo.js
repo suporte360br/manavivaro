@@ -110,7 +110,7 @@ ${AVISO}`
     corpo: `
 <p>Quem procura um <strong>modelo de contrato social de holding familiar</strong> quase sempre precisa, antes, de outra coisa: saber <strong>quais decisões a família tem de tomar</strong>. Um contrato copiado de modelo genérico costuma deixar de fora justamente as regras que evitam conflitos. Este roteiro reúne essas decisões, para a família responder junto e levar ao advogado que vai redigir o contrato.</p>
 <p class="aviso">Este roteiro não é um contrato pronto. O contrato social e o acordo de sócios devem ser redigidos por advogado, conforme o caso da família. Entenda cada ponto na matéria <a href="/blog/contrato-social-da-holding-familiar/">contrato social da holding familiar</a>.</p>
-<p class="botao-imprimir" style="display:flex;gap:12px;flex-wrap:wrap"><a class="botao botao-primario" href="/assets/docs/roteiro-contrato-social-holding-familiar.docx" download>Baixar em Word (.docx)</a><button class="botao botao-contorno" type="button" onclick="window.print()">Imprimir ou salvar em PDF</button></p>
+<p class="botao-imprimir" style="display:flex;gap:12px;flex-wrap:wrap"><a class="botao botao-primario" href="/assets/docs/roteiro-contrato-social-holding-familiar.docx" download>Baixar em Word (.docx)</a><button class="botao botao-contorno" type="button" data-imprimir>Imprimir ou salvar em PDF</button></p>
 
 <h2 id="familia">1. A família e o patrimônio</h2>
 <ul class="roteiro">

@@ -57,3 +57,10 @@
   var el = document.getElementById('ano');
   if (el) el.textContent = new Date().getFullYear();
 })();
+
+// Botão de imprimir (sem onclick no HTML por causa da CSP)
+(function () {
+  document.querySelectorAll('[data-imprimir]').forEach(function (b) {
+    b.addEventListener('click', function () { window.print(); });
+  });
+})();

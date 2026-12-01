@@ -15,6 +15,39 @@ const hash = f => crypto.createHash('md5').update(fs.readFileSync(path.join(RAIZ
 const V_CSS = hash('assets/css/style.css');
 const V_JS = hash('assets/js/main.js');
 
+// Content Security Policy (o GitHub Pages não permite cabeçalhos HTTP, por isso vai em <meta>).
+// Sem 'unsafe-inline': nada de <script> inline, on...="" nem style="" no HTML final (ver semEstiloInline abaixo).
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' https://fonts.googleapis.com",
+  "font-src https://fonts.gstatic.com",
+  "img-src 'self' data:",
+  "connect-src 'self'",
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "upgrade-insecure-requests",
+].join('; ');
+// Área do cliente: Supabase (login, banco e arquivos com URL assinada) e supabase-js fixo no jsDelivr (com SRI)
+const SUPABASE = 'https://sodztpnfelmntvnbmzff.supabase.co';
+const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js';
+const CSP_AREA = [
+  "default-src 'self'",
+  "script-src 'self' " + SUPABASE_JS,
+  "style-src 'self' https://fonts.googleapis.com",
+  'font-src https://fonts.gstatic.com',
+  "img-src 'self' data: blob: " + SUPABASE,
+  "media-src 'self' blob: " + SUPABASE,
+  "connect-src 'self' " + SUPABASE,
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  'upgrade-insecure-requests',
+].join('; ');
+const CSP_REDIRECIONAR = "default-src 'none'; base-uri 'none'; form-action 'none'";
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const dataBR = d => new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
 // Mais recentes primeiro; na mesma data, vale a ordem do conteudo.js
@@ -52,7 +85,7 @@ const MENU = [
   ['/area/', 'Área do cliente'],
 ];
 
-function pagina({ caminho, titulo, tituloSEO, descricao, conteudo, imagem = 'og.jpg', tipo = 'website', jsonld = [], semIndex = false, preload = '' }) {
+function pagina({ caminho, titulo, tituloSEO, descricao, conteudo, imagem = 'og.jpg', tipo = 'website', jsonld = [], semIndex = false, preload = '', csp = CSP }) {
   const url = SITE + caminho;
   // O Google corta títulos por volta de 60 caracteres: só acrescenta a marca se couber
   const base = tituloSEO || titulo;
@@ -66,6 +99,8 @@ function pagina({ caminho, titulo, tituloSEO, descricao, conteudo, imagem = 'og.
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="${csp}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(tituloCompleto)}</title>
   <meta name="description" content="${esc(descricao)}">
@@ -701,8 +736,8 @@ paginas['area/index.html'] = pagina({
   titulo: 'Área do cliente',
   descricao: 'Área restrita aos clientes cadastrados do Mana Vivaro.',
   semIndex: true,
-  // CSP só da área do cliente (o GitHub Pages não permite cabeçalhos; frame-ancestors é tratado no area.js)
-  preload: `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://sodztpnfelmntvnbmzff.supabase.co; media-src 'self' blob: https://sodztpnfelmntvnbmzff.supabase.co; connect-src 'self' https://sodztpnfelmntvnbmzff.supabase.co wss://sodztpnfelmntvnbmzff.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">\n  <meta name="referrer" content="strict-origin-when-cross-origin">\n  `,
+  // CSP própria da área do cliente (o GitHub Pages não permite cabeçalhos; frame-ancestors é tratado no area.js)
+  csp: CSP_AREA,
   conteudo: `
     <section class="cabecalho-pagina">
       <div class="container">
@@ -746,7 +781,7 @@ paginas['area/index.html'] = pagina({
         <div class="grade grade-3" id="area-imoveis"></div>
       </div>
     </section>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous" defer></script>
+    <script src="${SUPABASE_JS}" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous" defer></script>
     <script src="/assets/js/area.js?v=${hash('assets/js/area.js')}" defer></script>`
 });
 
@@ -772,13 +807,44 @@ paginas['404.html'] = pagina({
 
 // Redirecionamentos dos endereços do site antigo da UOL
 function redirecionar(destino) {
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Redirecionando…</title><link rel="canonical" href="${SITE}${destino}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${destino}"></head><body><p><a href="${destino}">Clique aqui se não for redirecionado.</a></p></body></html>\n`;
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${CSP_REDIRECIONAR}"><title>Redirecionando…</title><link rel="canonical" href="${SITE}${destino}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${destino}"></head><body><p><a href="${destino}">Clique aqui se não for redirecionado.</a></p></body></html>\n`;
 }
 paginas['privacy/index.html'] = redirecionar('/privacidade/');
 paginas['legal-notice/index.html'] = redirecionar('/privacidade/');
 paginas['blog-single-page-layout/index.html'] = redirecionar('/blog/');
 // Posts de exemplo do modelo da UOL (lorem ipsum) que o Google ainda tinha guardados
 for (let n = 1; n <= 6; n++) paginas[`blog-single-page-layout/blog-post-${n}/index.html`] = redirecionar('/blog/');
+
+// ---------- Estilos inline -> classes (a CSP não tem 'unsafe-inline' em style-src) ----------
+// Cada style="..." dos modelos vira uma classe ei-xxxxxxx em assets/css/estilos-inline.css (gerado; não editar).
+// As regras levam !important para manter a prioridade que o atributo style tinha.
+const estilosInline = new Map();
+const desfazEntidades = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+function semEstiloInline(html) {
+  return html.replace(/<[a-zA-Z][^<>]*?\sstyle="[^"]*"[^<>]*>/g, tag => {
+    const css = desfazEntidades(tag.match(/\sstyle="([^"]*)"/)[1]).trim().replace(/;\s*$/, '');
+    const classe = 'ei-' + crypto.createHash('md5').update(css).digest('hex').slice(0, 7);
+    estilosInline.set(classe, css);
+    const t = tag.replace(/\sstyle="[^"]*"/, '');
+    return /\sclass="/.test(t) ? t.replace(/\sclass="([^"]*)"/, (m, c) => ` class="${c} ${classe}"`) : t.replace(/^<([a-zA-Z][\w:-]*)/, `<$1 class="${classe}"`);
+  });
+}
+const usaEstilosInline = new Set();
+for (const arq of Object.keys(paginas)) {
+  const html = semEstiloInline(paginas[arq]);
+  if (html !== paginas[arq]) usaEstilosInline.add(arq);
+  paginas[arq] = html;
+}
+const cssInline = '/* Gerado por gerador/gerar.js a partir dos style="" dos modelos. Não edite à mão. */\n' +
+  [...estilosInline].sort(([a], [b]) => a.localeCompare(b))
+    .map(([c, css]) => `.${c}{${css.split(';').map(d => d.trim()).filter(Boolean).map(d => /!important$/.test(d) ? d : d + ' !important').join(';')}}`).join('\n') + '\n';
+fs.writeFileSync(path.join(RAIZ, 'assets/css/estilos-inline.css'), cssInline);
+const V_EI = hash('assets/css/estilos-inline.css');
+for (const arq of usaEstilosInline) paginas[arq] = paginas[arq].replace('</head>', `  <link rel="stylesheet" href="/assets/css/estilos-inline.css?v=${V_EI}">\n</head>`);
+// Trava: nada que a CSP bloquearia (style="", <script> inline, on...="") pode sair no HTML
+for (const [arq, html] of Object.entries(paginas)) {
+  if (/\sstyle="|<script>|\son[a-z]+="/i.test(html.replace(/<script type="application\/(ld\+)?json"[^>]*>[\s\S]*?<\/script>/g, ''))) throw new Error(`${arq}: conteúdo inline bloqueado pela CSP`);
+}
 
 // ---------- Gravação ----------
 for (const [arq, html] of Object.entries(paginas)) {

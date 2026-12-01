@@ -268,3 +268,9 @@ p { margin: 0 0 1em; }
 .galeria .miniaturas button { flex: none; width: 96px; height: 64px; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: #222; color: #fff; font-size: .8rem; }
 .galeria .miniaturas button[aria-current="true"] { border-color: var(--ouro); }
 .galeria .miniaturas img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Área do cliente: HTML montado pelo area.js (sem style="" por causa da CSP) */
+.rodape-cartao { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+#docs-lista { padding: 8px 16px 20px; }
+.docs-itens { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.docs-vazio { color: #c9d1db; }

@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://sodztpnfelmntvnbmzff.supabase.co; media-src 'self' blob: https://sodztpnfelmntvnbmzff.supabase.co; connect-src 'self' https://sodztpnfelmntvnbmzff.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Área do cliente | Mana Vivaro</title>
   <meta name="description" content="Área restrita aos clientes cadastrados do Mana Vivaro.">
@@ -28,10 +30,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://sodztpnfelmntvnbmzff.supabase.co; media-src 'self' blob: https://sodztpnfelmntvnbmzff.supabase.co; connect-src 'self' https://sodztpnfelmntvnbmzff.supabase.co wss://sodztpnfelmntvnbmzff.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <link rel="stylesheet" href="/assets/css/style.css?v=ab5e5d56">
+  <link rel="stylesheet" href="/assets/css/style.css?v=c9c40a83">
   
+  <link rel="stylesheet" href="/assets/css/estilos-inline.css?v=44e33b86">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -66,43 +67,43 @@
       </div>
     </section>
     <section class="secao">
-      <div class="container" style="max-width:560px" id="area-login">
+      <div class="container ei-d80f5e6" id="area-login">
         <form class="formulario" id="form-celular">
           <label>Celular com DDD<input name="celular" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></label>
           <button class="botao botao-primario" type="submit">Receber código por SMS</button>
           <small>Enviaremos um código de 6 dígitos para o celular cadastrado.</small>
         </form>
-        <form class="formulario oculto" id="form-codigo" style="margin-top:16px">
+        <form class="formulario oculto ei-b0043ef" id="form-codigo">
           <label>Código recebido por SMS<input name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
           <button class="botao botao-primario" type="submit">Entrar</button>
           <button class="botao botao-contorno" type="button" id="trocar-celular">Usar outro celular</button>
         </form>
-        <p id="area-msg" role="status" aria-live="polite" style="margin-top:16px"></p>
+        <p class="ei-b0043ef" id="area-msg" role="status" aria-live="polite"></p>
       </div>
-      <div class="container oculto" style="max-width:560px" id="area-mfa">
+      <div class="container oculto ei-d80f5e6" id="area-mfa">
         <form class="formulario" id="form-mfa">
-          <h2 id="mfa-titulo" style="margin:0;font-size:1.4rem">Ative o segundo fator de acesso</h2>
+          <h2 class="ei-b3c1d7a" id="mfa-titulo">Ative o segundo fator de acesso</h2>
           <div id="mfa-cadastro" class="oculto">
             <p>Como administrador, você vê os documentos dos imóveis. Para protegê-los, instale um aplicativo autenticador (Google Authenticator, Microsoft Authenticator ou similar), toque em adicionar conta e leia o código abaixo.</p>
-            <img id="mfa-qr" alt="Código QR para o aplicativo autenticador" width="200" height="200" style="background:#fff;padding:8px;border-radius:10px">
-            <p><small>Se não conseguir ler o QR, digite esta chave no aplicativo: <code id="mfa-segredo" style="word-break:break-all"></code></small></p>
+            <img class="ei-9f046f7" id="mfa-qr" alt="Código QR para o aplicativo autenticador" width="200" height="200">
+            <p><small>Se não conseguir ler o QR, digite esta chave no aplicativo: <code class="ei-bb1a72a" id="mfa-segredo"></code></small></p>
           </div>
           <label>Código de 6 dígitos do aplicativo<input name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
           <button class="botao botao-primario" type="submit">Confirmar</button>
           <button class="botao botao-contorno" type="button" id="mfa-pular">Ver só os imóveis, sem documentos</button>
-          <p id="mfa-msg" role="status" aria-live="polite" style="margin:0;color:#b42318"></p>
+          <p class="ei-148036c" id="mfa-msg" role="status" aria-live="polite"></p>
         </form>
       </div>
       <div class="container oculto" id="area-painel">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px">
-          <p style="margin:0">Olá, <strong id="area-nome"></strong>.</p>
+        <div class="ei-1487890">
+          <p class="ei-1386d50">Olá, <strong id="area-nome"></strong>.</p>
           <button class="botao botao-contorno" type="button" id="sair">Sair</button>
         </div>
         <div class="grade grade-3" id="area-imoveis"></div>
       </div>
     </section>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous" defer></script>
-    <script src="/assets/js/area.js?v=569680ff" defer></script>
+    <script src="/assets/js/area.js?v=1891f378" defer></script>
   </main>
 
   <footer class="rodape">
@@ -137,6 +138,6 @@
       </div>
     </div>
   </footer>
-  <script src="/assets/js/main.js?v=bda1f504" defer></script>
+  <script src="/assets/js/main.js?v=e4671ccc" defer></script>
 </body>
 </html>
