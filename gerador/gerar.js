@@ -32,16 +32,23 @@ const CSP = [
 ].join('; ');
 // Área do cliente: Supabase (login, banco e arquivos com URL assinada) e supabase-js fixo no jsDelivr (com SRI)
 const SUPABASE = 'https://sodztpnfelmntvnbmzff.supabase.co';
-const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js';
+const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+
+// CAPTCHA do login (Cloudflare Turnstile). Chave pública do site; vazia = CAPTCHA desligado.
+// Ao preencher, ligar também o CAPTCHA no Supabase (Auth > Attack Protection) com a chave secreta.
+const TURNSTILE_SITEKEY = '';
+const TURNSTILE = 'https://challenges.cloudflare.com';
+const CAPTCHA_HTML = TURNSTILE_SITEKEY ? `<div class="cf-turnstile" data-sitekey="${TURNSTILE_SITEKEY}" data-language="pt-br" data-size="flexible"></div>` : '';
+const CAPTCHA_JS = TURNSTILE_SITEKEY ? `<script src="${TURNSTILE}/turnstile/v0/api.js" async defer></script>` : '';
 const CSP_AREA = [
   "default-src 'self'",
-  "script-src 'self' " + SUPABASE_JS,
+  "script-src 'self' " + SUPABASE_JS + (TURNSTILE_SITEKEY ? ' ' + TURNSTILE : ''),
   "style-src 'self' https://fonts.googleapis.com",
   'font-src https://fonts.gstatic.com',
   "img-src 'self' data: blob: " + SUPABASE,
   "media-src 'self' blob: " + SUPABASE,
   "connect-src 'self' " + SUPABASE,
-  "frame-src 'none'",
+  TURNSTILE_SITEKEY ? 'frame-src ' + TURNSTILE : "frame-src 'none'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -749,6 +756,7 @@ paginas['area/index.html'] = pagina({
       <div class="container" style="max-width:560px" id="area-login">
         <form class="formulario" id="form-celular">
           <label>Celular com DDD<input name="celular" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></label>
+          ${CAPTCHA_HTML}
           <button class="botao botao-primario" type="submit">Receber código por SMS</button>
           <small>Enviaremos um código de 6 dígitos para o celular cadastrado.</small>
         </form>
@@ -781,7 +789,8 @@ paginas['area/index.html'] = pagina({
         <div class="grade grade-3" id="area-imoveis"></div>
       </div>
     </section>
-    <script src="${SUPABASE_JS}" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous" defer></script>
+    ${CAPTCHA_JS}
+    <script src="${SUPABASE_JS}" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
     <script src="/assets/js/area.js?v=${hash('assets/js/area.js')}" defer></script>`
 });
 

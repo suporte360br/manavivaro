@@ -220,12 +220,27 @@
     aviso('');
   }
 
+
+  // CAPTCHA (Turnstile): só age se o widget estiver na página
+  function captcha() {
+    if (!document.querySelector('.cf-turnstile')) return { ok: true };
+    var t = window.turnstile && window.turnstile.getResponse();
+    return t ? { ok: true, token: t } : { ok: false };
+  }
+  function captchaReset() { if (document.querySelector('.cf-turnstile') && window.turnstile) window.turnstile.reset(); }
+
   formCel.addEventListener('submit', async function (e) {
     e.preventDefault();
     celular = normalizar(formCel.celular.value);
     if (!celular) { aviso('Informe o celular com DDD.', true); return; }
+    var cap = captcha();
+    if (!cap.ok) { aviso('Marque a verificação "não sou um robô" antes de pedir o código.', true); return; }
     aviso('Enviando código…');
-    var r = await sb.auth.signInWithOtp({ phone: '+' + celular, options: { shouldCreateUser: false } });
+    var opcoes = { shouldCreateUser: false };
+    if (cap.token) opcoes.captchaToken = cap.token;
+    var r = await sb.auth.signInWithOtp({ phone: '+' + celular, options: opcoes });
+    captchaReset();
+    if (r.error && /captcha/i.test(r.error.message || '')) { aviso('A verificação "não sou um robô" falhou. Tente de novo.', true); return; }
     // Mesma resposta para celular cadastrado ou não, para não revelar quem é cliente.
     // Só o limite de tentativas (HTTP 429) é informado de outro jeito.
     if (r.error && r.error.status === 429) { aviso('Muitas tentativas. Aguarde alguns minutos e tente de novo.', true); return; }
